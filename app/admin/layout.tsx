@@ -10,6 +10,7 @@ const tabs = [
   { href: "/admin/analytics", label: "Analytics" },
   { href: "/admin/users", label: "Users" },
   { href: "/admin/decks", label: "Decks" },
+  { href: "/admin/meetings", label: "Meetings" },
 ];
 
 export default async function AdminLayout({
@@ -34,11 +35,11 @@ export default async function AdminLayout({
   return (
     <div className="min-h-screen">
       <div data-print-hide className="border-b border-border bg-base-2">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center gap-8">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center gap-x-8 gap-y-3">
           <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-navy">
             Admin
           </span>
-          <nav className="flex items-center gap-6 font-mono text-[10px] uppercase tracking-[0.14em] text-gray-warm">
+          <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-gray-warm">
             {tabs.map((t) => (
               <Link
                 key={t.href}
