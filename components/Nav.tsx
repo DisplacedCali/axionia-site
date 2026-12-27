@@ -34,7 +34,7 @@ const groups: NavGroup[] = [
       {
         href: "/platform",
         label: "Overview",
-        note: "The methodology in one page",
+        note: "Explore a sample portfolio",
       },
       {
         href: "/platform#report",
@@ -79,9 +79,12 @@ const groups: NavGroup[] = [
     children: [],
   },
   {
-    label: "Pricing",
-    href: "/pricing",
+    label: "Advisory & pricing",
+    href: "/advisory",
     children: [
+      { href: "/advisory", label: "Annual advisory", note: "Your first 90 days and ongoing reviews" },
+      { href: "/deck", label: "Buyer deck", note: "Walk through a renewal decision" },
+      { href: "/benefits-brief.pdf", label: "One-page brief (PDF)", note: "A summary for HR and Finance" },
       {
         href: "/pricing",
         label: "Plans & pricing",
@@ -219,8 +222,7 @@ export default function Nav() {
                     type="button"
                     aria-expanded={isOpen}
                     aria-haspopup="true"
-                    onClick={() => setOpenGroup(isOpen ? null : g.label)}
-                    onFocus={() => setOpenGroup(g.label)}
+                    onClick={(e) => setOpenGroup(isOpen && e.detail === 0 ? null : g.label)}
                     className={`relative group flex items-center gap-1.5 py-1 uppercase tracking-[0.12em] transition-colors ${
                       active || isOpen ? "text-navy" : "hover:text-navy"
                     }`}
@@ -263,7 +265,7 @@ export default function Nav() {
                         */
                         className="absolute left-0 top-full pt-3 z-50"
                       >
-                        <div className="w-[290px] border border-border bg-base shadow-[0_18px_40px_-24px_rgba(28,36,49,0.35)]">
+                        <div className="w-[290px] max-h-[calc(100dvh-110px)] overflow-y-auto border border-border bg-base shadow-[0_18px_40px_-24px_rgba(28,36,49,0.35)]">
                           <div className="h-px bg-axionia-gradient" />
                           {g.children.map((c) => {
                             const here = basePath(c.href) === pathname;
@@ -271,6 +273,7 @@ export default function Nav() {
                               <Link
                                 key={c.href}
                                 href={c.href}
+                                prefetch={c.href === "/deck" || c.href.endsWith(".pdf") ? false : undefined}
                                 onClick={() => setOpenGroup(null)}
                                 className="block px-5 py-3.5 border-b border-border last:border-b-0 hover:bg-base-2 transition-colors"
                               >
@@ -396,6 +399,7 @@ export default function Nav() {
                               <Link
                                 key={c.href}
                                 href={c.href}
+                                prefetch={c.href === "/deck" || c.href.endsWith(".pdf") ? false : undefined}
                                 className="block py-3 border-l-2 border-border pl-4"
                               >
                                 <span

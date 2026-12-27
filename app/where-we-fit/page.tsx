@@ -135,7 +135,7 @@ export default function WhereWeFit() {
           {[
             {
               k: "Employer-paid",
-              v: "We are not paid more when your costs rise, take no commission, and have no stake in which vendor you choose. Fees are a fixed share of advised spend, agreed before the work starts.",
+              v: "We quote an annual fee for the agreed scope. We take no vendor commissions. Optional performance terms apply only to savings both sides can verify on invoices.",
             },
             {
               k: "Before the signature",
@@ -143,7 +143,7 @@ export default function WhereWeFit() {
             },
             {
               k: "Across the whole portfolio",
-              v: "Five vendors can each count the same avoided episode once. Untangling that is the part nobody else does at any price, because everyone else evaluates one program at a time.",
+              v: "When vendors claim credit for the same outcome, we check the overlap before adding their estimates to the portfolio total.",
             },
             {
               k: "Adjusted to your workforce",

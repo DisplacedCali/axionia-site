@@ -153,11 +153,10 @@ export default async function AdminDecks() {
             Buyer deck
           </div>
           <h2 className="font-serif text-2xl leading-snug mb-2">
-            Eight slides, public link
+            Twelve slides, public link
           </h2>
           <p className="text-[14px] leading-[1.7] text-gray-warm mb-5">
-            Open to anyone with the URL, but noindex and absent from nav, footer
-            and sitemap. Anonymous visitors give a name and email before the PDF.
+            The site links to the standard presentation and the one-page brief. Anonymous visitors verify their email to download the full deck.
           </p>
           <Link
             href="/deck"

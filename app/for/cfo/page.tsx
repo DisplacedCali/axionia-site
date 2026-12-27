@@ -17,9 +17,9 @@ export const metadata = {
  */
 const cfg: AudienceConfig = {
   eyebrow: "For CFOs & finance",
-  headlineTail: "And they reach you as a recommendation, not a model.",
-  lede:
-    "It’s among your largest recurring costs and the one you can least interrogate. Benefit decisions arrive as a rate, a slide and a vendor’s ROI study. Axionia turns them into economics you can actually challenge — ranges, assumptions, and what each claim is worth after adjustment.",
+  headline: "Your renewal costs more.",
+  headlineTail: "What does the increase buy?",
+  lede: "See the assumptions behind each savings claim and the expenses two vendors might count twice. Agree with HR on which figures belong in the budget and what to monitor after signing.",
   againstTitle: "What’s actually in the way",
   against: [
     {
@@ -27,7 +27,7 @@ const cfg: AudienceConfig = {
       v: "What lands on your desk is a recommendation with a number attached. What’s missing is what was assumed about engagement, which savings another vendor is already counting, and how much of the case rests on two or three figures nobody wants to name.",
     },
     {
-      k: "A sum of local optima",
+      k: "Programs evaluated in isolation",
       v: "Every program was optimised in its own meeting against its own evidence. The total was never anyone’s decision — which is why it behaves like an accumulation rather than an allocation.",
     },
     {
@@ -54,9 +54,9 @@ const cfg: AudienceConfig = {
       v: "You get into the decision while it’s still a decision, with something to contribute beyond the size of the cheque — and with a model your benefits team can use rather than one that overrules them.",
     },
   ],
-  ctaPrimary: { href: "/request-report", label: "Get your free report" },
+  ctaPrimary: { href: "/request-report", label: "Get your free Portfolio Score" },
   ctaSecondary: { href: "/methodology", label: "How the scoring works" },
-  ctaFootnote: "Free · reviewed by a person · in your inbox within 24 hours",
+  ctaFootnote: "Written assessment by email · No meeting required",
 };
 
 export default function ForCFO() {

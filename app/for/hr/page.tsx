@@ -17,9 +17,9 @@ export const metadata = {
  */
 const cfg: AudienceConfig = {
   eyebrow: "For benefits & HR leaders",
-  headlineTail: "You shouldn’t have to defend them on someone else’s math.",
-  lede:
-    "You’re pitched constantly, asked to justify last year’s decisions, and handed vendor studies nobody was ever expected to be trained to audit. An independent read means you walk into the renewal with numbers finance will accept — including for the programs you want to keep.",
+  headline: "You know what employees need.",
+  headlineTail: "Show Finance what it will take.",
+  lede: "Bring employee feedback, actual use and vendor evidence into the same recommendation. If low participation reflects a shortage of evening appointments, you can make the case for better access.",
   againstTitle: "What’s actually in the way",
   against: [
     {
@@ -38,11 +38,11 @@ const cfg: AudienceConfig = {
   changesTitle: "What you get",
   changes: [
     {
-      k: "Air cover",
+      k: "Evidence for Finance",
       v: "Every recommendation arrives with its assumptions listed and adjustable. When you’re challenged, the model is on the table rather than inside a vendor’s deck — and the person challenging you can change an input and watch what happens.",
     },
     {
-      k: "Leverage in the renewal",
+      k: "Negotiation priorities",
       v: "An independent expected value is the strongest thing you can carry into a contract conversation. Vendors negotiate differently against a number they didn’t produce, particularly when it’s a range with the reasoning attached.",
     },
     {
@@ -54,9 +54,9 @@ const cfg: AudienceConfig = {
       v: "Independent analysis defends incumbent programs as often as it unseats them. “This one is working, here’s why, here’s what it’s worth” is a finding — and it’s the one that’s hardest to say convincingly without an outside model.",
     },
   ],
-  ctaPrimary: { href: "/request-report", label: "Get your free report" },
+  ctaPrimary: { href: "/request-report", label: "Get your free Portfolio Score" },
   ctaSecondary: { href: "/methodology", label: "How the scoring works" },
-  ctaFootnote: "Free · reviewed by a person · in your inbox within 24 hours",
+  ctaFootnote: "Written assessment by email · No meeting required",
 };
 
 export default function ForHR() {

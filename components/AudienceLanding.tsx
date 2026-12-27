@@ -1,3 +1,4 @@
+import { Overlap } from "./deck/ReviewGraphics";
 import Link from "next/link";
 import {
   Eyebrow,
@@ -10,27 +11,9 @@ import {
 } from "./ui";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
 
-/**
- * One spine, three entrances.
- *
- * The versions leak — an HR leader forwards the page to their CFO, a broker
- * finds the one written for them. So no variant is allowed to make a
- * different party the villain than another one does, or the whole set
- * collapses the first time two of them land in the same inbox.
- *
- * The constant across all three is the antagonist: programs are approved one
- * at a time, against evidence that only ever describes one of them, and
- * nobody owns the union. Nobody in the chain caused that and nobody in the
- * chain can fix it alone. What varies is only what each audience *gains* —
- * air cover, standing, or evidence that isn't theirs.
- *
- * The shared headline stem ("The decisions are big.") is the site hero and
- * the deck opening. It stays fixed on purpose; only the italic line moves.
- */
-
 export type AudienceConfig = {
   eyebrow: string;
-  /** the italic second line — the only part of the headline that varies */
+  headline: string;
   headlineTail: string;
   lede: string;
   againstTitle: string;
@@ -60,7 +43,7 @@ export default function AudienceLanding({ cfg }: { cfg: AudienceConfig }) {
           <Reveal>
             <div className="eyebrow mb-4">{cfg.eyebrow}</div>
             <h1 className="font-serif font-light text-5xl md:text-7xl leading-[1.08] tracking-tight max-w-4xl">
-              <span className="block">The decisions are big.</span>
+              <span className="block">{cfg.headline}</span>
               <span className="block italic">{cfg.headlineTail}</span>
             </h1>
             <p className="mt-8 max-w-measure text-[17px] leading-[1.7] text-gray-warm">
@@ -81,10 +64,10 @@ export default function AudienceLanding({ cfg }: { cfg: AudienceConfig }) {
 
           <div className="mt-16">
             <GradientRule />
-            <p className="mt-4 font-serif italic text-xl text-gray-warm max-w-lg">
-              &ldquo;We tell you what we think — but we expose the entire
-              model.&rdquo;
-            </p>
+            <div className="mt-5 flex flex-wrap gap-6 text-sm underline-offset-4">
+              <a className="underline" href="/deck">View the buyer deck</a>
+              <a className="underline" href="/benefits-brief.pdf">One-page brief (PDF)</a>
+            </div>
           </div>
         </Section>
       </div>
@@ -100,15 +83,10 @@ export default function AudienceLanding({ cfg }: { cfg: AudienceConfig }) {
             <div>
               <EyebrowLight>{cfg.againstTitle}</EyebrowLight>
               <h2 className="font-serif font-light text-3xl md:text-5xl leading-tight">
-                Nobody in this chain{" "}
-                <em className="italic">is doing anything wrong.</em>
+                Every vendor sees part of the story.
               </h2>
-              <p className="mt-6 text-[15px] leading-[1.75] text-gray-cool max-w-measure">
-                That&rsquo;s what makes it durable. Every step is defensible on
-                its own terms; the gap only appears when you look at all of them
-                together, which is a view nobody in the process is positioned to
-                have.
-              </p>
+              <p className="mt-6 text-gray-cool leading-relaxed">If a care navigator refers someone to virtual therapy and both providers count the same avoided surgery, who checks the total?</p>
+              <div className="mt-6 max-w-sm"><Overlap /></div>
             </div>
           </Reveal>
 
@@ -131,8 +109,7 @@ export default function AudienceLanding({ cfg }: { cfg: AudienceConfig }) {
           <div className="max-w-2xl mb-12">
             <Eyebrow>{cfg.changesTitle}</Eyebrow>
             <h2 className="font-serif font-light text-3xl md:text-5xl leading-tight">
-              Same analysis.{" "}
-              <em className="italic">Different reason to want it.</em>
+              What changes at renewal?
             </h2>
           </div>
         </Reveal>
@@ -177,19 +154,14 @@ export default function AudienceLanding({ cfg }: { cfg: AudienceConfig }) {
             <div className="max-w-2xl">
               <Eyebrow>Start here</Eyebrow>
               <h2 className="font-serif font-light text-3xl md:text-5xl leading-tight">
-                One scale, every program,{" "}
-                <em className="italic">every assumption on the table.</em>
+                Bring your next decision to the table.
               </h2>
-              <p className="mt-6 text-[16px] leading-[1.7] text-gray-warm">
-                We&rsquo;re not replacing your vendors, your broker or your
-                benefits team. We&rsquo;re giving everyone in the room the same
-                independent picture — measured the same way.
-              </p>
+              <p className="mt-6 text-[16px] leading-[1.7] text-gray-warm">Start with the free assessment or see how our advisors help HR, Finance and brokers review results together.</p>
               <div className="mt-9 flex flex-wrap gap-4">
                 <GradientButton href={cfg.ctaPrimary.href}>
                   {cfg.ctaPrimary.label}
                 </GradientButton>
-                <GhostButton href="/methodology">See the methodology</GhostButton>
+                <GhostButton href="/advisory">How advisory works</GhostButton>
               </div>
             </div>
           </Reveal>

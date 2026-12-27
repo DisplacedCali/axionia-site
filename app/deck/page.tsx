@@ -13,9 +13,8 @@ export const dynamic = "force-dynamic";
  * The buyer deck, at a stable public URL so it can be sent to someone who has
  * no account.
  *
- * Public but NOT discoverable: noindex/nofollow here, absent from the sitemap,
- * absent from nav and footer. A link you choose to share is a different thing
- * from a page search engines surface, and this is the first.
+ * Site links point to the standard buyer presentation. Personalized links
+ * still require approval and use the existing attribution and download checks.
  *
  * The signed-in check happens here, on the server. It decides only whether the
  * print gate appears — the server action re-derives identity from the session
@@ -24,7 +23,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Axionia — Buyer Deck",
   description:
-    "Independent analysis of employee benefit programs: the problem, the method, and what the relationship produces.",
+    "How HR and Finance can review vendor evidence, compare benefits and track results between renewals.",
   robots: { index: false, follow: false },
 };
 

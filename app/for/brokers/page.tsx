@@ -22,9 +22,9 @@ export const metadata = {
  */
 const cfg: AudienceConfig = {
   eyebrow: "For brokers & consultants",
-  headlineTail: "Your recommendation deserves evidence that isn’t yours.",
-  lede:
-    "Within a category you can compare bids properly — you do it every year. Across categories there’s no common unit and no independent benchmark to anchor to, which is a gap in the market rather than in your work. Axionia supplies that layer, and doesn’t sit between you and your client.",
+  headline: "You negotiate the terms.",
+  headlineTail: "We help test the evidence.",
+  lede: "Your client needs a clear reason to renew. Axionia checks the assumptions behind competing bids and helps you turn a vendor promise into a performance target the employer can track.",
   againstTitle: "What’s actually in the way",
   against: [
     {

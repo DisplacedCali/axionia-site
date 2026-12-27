@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s — Axionia",
   },
   description:
-    "The company selling a benefits program also supplies the study proving it works. Axionia checks it independently — benchmarking, scenario modeling and vendor claim review for self-funded employers at any scale.",
+    "Axionia helps HR and Finance test vendor claims, compare benefits and track results with an independent advisor.",
   keywords: [
     "employee benefits analysis",
     "benefits benchmarking",
@@ -39,13 +39,13 @@ export const metadata: Metadata = {
     url: SITE,
     title: "Axionia — Independent analysis of employee benefit programs",
     description:
-      "The company selling a benefits program also supplies the study proving it works. We check it — independently, with every assumption on the table.",
+      "Axionia helps HR and Finance test vendor claims, compare benefits and track results with an independent advisor.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Axionia — Independent analysis of employee benefit programs",
     description:
-      "The company selling a benefits program also supplies the study proving it works. We check it — independently.",
+      "Axionia helps HR and Finance test vendor claims, compare benefits and track results with an independent advisor.",
   },
   robots: { index: true, follow: true },
 };

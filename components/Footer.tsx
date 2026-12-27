@@ -27,6 +27,9 @@ export default function Footer() {
 
           <div className="flex flex-col gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-warm">
             <span className="text-gray-cool">Product</span>
+            <a href="/deck" className="hover:text-navy">Buyer deck</a>
+            <a href="/benefits-brief.pdf" className="hover:text-navy">One-page brief (PDF)</a>
+            <Link href="/advisory" className="hover:text-navy">Advisory</Link>
             <Link href="/platform" className="hover:text-navy">Platform</Link>
             <Link href="/who-its-for" className="hover:text-navy">Who It&rsquo;s For</Link>
             <Link href="/platform/outputs" className="hover:text-navy">What You Receive</Link>

@@ -31,34 +31,14 @@ const disciplines = [
   { k: "Payer strategy", v: "Risk products, value-based care design, fraud detection" },
 ];
 
-/**
- * The five principles, plus one that was missing.
- *
- * "Independent Value Assessment" claimed only FINANCIAL independence — no
- * commission, no stake in the vendor. True, and every fee-only advisor says it.
- *
- * The independence that is actually rare is from HISTORY. The broker who placed
- * a program three years ago cannot recommend removing it without indicting
- * their own advice. The benefits leader who championed it is in the same
- * position, and the CFO has now approved it four times. Everyone in the room is
- * implicated in an incumbency. We are the only party with no past
- * recommendation to defend — which is what makes it possible for us to propose
- * a different mix rather than only grade the existing one.
- *
- * That is also the honest relationship between the two halves of this business.
- * The audit is not a separate service from the design; it is what earns the
- * right to do the design. Anyone can propose a benefit mix. Only someone who
- * has independently de-duplicated the current one knows what the budget
- * actually is.
- */
 const principles = [
   {
     title: "Independent Value Assessment",
     body: "We aren't paid more when your costs go up. Our analysis has no stake in which vendor you choose.",
   },
   {
-    title: "No Incumbency to Defend",
-    body: "We didn't place your current programs and we have no past recommendation to protect. Everyone else in the room does — which is why the option to do something different so rarely reaches the table.",
+    title: "An independent second opinion",
+    body: "Your broker can bring new terms to the table. We help test whether keeping a program, changing its terms or replacing it would serve employees better.",
   },
   {
     title: "Clarity Over Complexity",
@@ -95,8 +75,7 @@ export default function About() {
           <Reveal>
             <Eyebrow>About</Eyebrow>
             <h1 className="font-serif font-light text-[40px] sm:text-5xl md:text-7xl leading-[1.06] sm:leading-[1.08] tracking-tight max-w-4xl">
-              Built by someone who watched this problem{" "}
-              <em className="italic">from the inside.</em>
+              Why a vendor can meet every target and still leave employees waiting
             </h1>
           </Reveal>
           <Reveal delay={0.15}>
@@ -152,39 +131,19 @@ export default function About() {
                 bias — comes directly out of it.
               </p>
             </StaggerItem>
-            {/*
-              Says plainly that the page is anonymous, and why, rather than
-              leaving a visitor to notice the absence and draw their own
-              conclusion. Framed as a policy with a resolution — you meet the
-              person before you commit — which is also true.
-            */}
             <StaggerItem>
               <p>
-                You&rsquo;ll notice there&rsquo;s no name on this page. That
-                is deliberate: we&rsquo;d rather the work were judged on whether
-                the numbers hold up than on a biography, which is the same
-                standard we apply to every vendor claim we take apart. Anyone
-                considering working with us is introduced directly, before
-                committing to anything — you should know exactly who
-                you&rsquo;re dealing with, and you will.
+                Working in technology, consulting and service delivery made one distinction clear. A provider can answer calls on time and still leave people waiting weeks to see a clinician. A good service report can miss the outcome the employer bought.
               </p>
             </StaggerItem>
             <StaggerItem>
-              <blockquote className="border-l-2 border-blue pl-6 py-1 my-2">
-                <p className="font-serif italic text-2xl leading-snug text-navy">
-                  Benefit purchasing is among the largest recurring financial decisions a
-                  company makes — and it is almost entirely shaped by vendor narratives,
-                  broker relationships, and misaligned incentives.
-                </p>
-              </blockquote>
+              <p>
+                That’s why we start with a question for HR and Finance. What would have to change for employees to justify the next dollar? We ask employees directly, compare their answers with how they use care and return to the question after renewal.
+              </p>
             </StaggerItem>
             <StaggerItem>
               <p>
-                Axionia exists because of what those twenty years showed
-                directly: a benefit decision passes through a dozen careful
-                people and still arrives unexamined. Not because anyone was
-                careless — because nobody in the chain was positioned, paid or
-                trained to be the one who checks. Axionia is that party.
+                You’ll meet the people responsible for your analysis before you commit. <a className="text-blue underline" href="/advisory">See how an advisor works with your team.</a>
               </p>
             </StaggerItem>
           </Stagger>

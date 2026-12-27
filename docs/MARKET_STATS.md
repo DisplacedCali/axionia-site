@@ -138,3 +138,13 @@ Recorded so they are not reintroduced.
 - Segal, *Q3 2026 Trends Focus: Stop-Loss Insurance*
 - EBRI, cell and gene therapy utilisation study, 2026
 - KFF, *2025 Employer Health Benefits Survey*, Oct 2025
+
+## Illustrations and service schedules (not market statistics)
+
+| Item | Basis | Source and review date |
+| --- | --- | --- |
+| Meridian annual costs in buyer deck, homepage and PDF | Fictional example. Keep or expand $170K + $150K + $300K = $620K. Renegotiate $290K + $190K + $500K = $980K. Cut or replace $142K + $98K = $240K. Eight programs total $1.84M. Two weeks to renewal and 2% employee assistance utilization are illustrative. | Existing DeckFlow.tsx Meridian scenario reviewed 2026-12-27 |
+| Sample first 90 days and monthly/quarterly reviews | Proposed planning intervals, subject to scope and data availability. | Founder interview 2026-12-27 |
+| Cost curve, waterfall and alternative budget | Illustrative renewal +12% within founder's example range. Fictional combined claims $100K minus $25K baseline, $15K duplicates and $10K fees leaves $50K. Reallocate $98K within the $240K category while retaining $142K. No client results. | Founder interview and hypothetical buyer slide arithmetic, 2026-12-27 |
+| Product preview and appointment chart | Existing illustrative Meridian ratings, market comparisons and scenarios in DeckFlow. Hypothetical counseling target 7 days vs 6, 9 and 12 days April to June. | DeckFlow.tsx and fictional buyer scenario, 2026-12-27 |
+| Buyer presentation length | Twelve standard slides plus an optional approved company context slide. | buildSlides, 2026-12-27 |
