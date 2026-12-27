@@ -26,9 +26,44 @@ export async function POST(req: Request) {
     return reply({}, 401);
   }
   try {
-    const { action, ts, label, domain, id, deck } = JSON.parse(raw);
+    const { action, ts, label, domain, id, deck, since, until, offset } = JSON.parse(raw);
     if (!Number.isSafeInteger(ts) || Math.abs(Date.now() / 1000 - ts) > 90 ||
-        deck !== "buyer" || !["mint", "activity"].includes(action) ||
+        deck !== "buyer") return reply({}, 400);
+
+    // CRM replication only needs activity metadata. Never export a bearer URL,
+    // arbitrary staff labels, visitor identifiers, or gated-deck activity.
+    if (action === "links" || action === "events") {
+      if (![since, until, offset].every(Number.isSafeInteger) || since < 0 ||
+          until <= since || until > ts + 90 || offset < 0) return reply({}, 400);
+      const links = action === "links";
+      const db = createAdminClient();
+      const query = links
+        ? db.from("deck_links").select("id,created_at,label,company_id")
+        : db.from("deck_events").select("id,created_at,link_label,company_id,event,max_slide,total_slides");
+      const { data, error } = await query.eq("deck", "buyer")
+        .gte("created_at", new Date(since * 1000).toISOString())
+        .lt("created_at", new Date(until * 1000).toISOString())
+        .order("created_at").order("id").range(offset, offset + 199);
+      if (error || !data) return reply({}, 503);
+      const ids = [...new Set(data.map(r => r.company_id).filter(Boolean))];
+      const names = new Map<string, string>();
+      if (ids.length) {
+        const companies = await db.from("companies").select("id,name,domain").in("id", ids);
+        if (companies.error) return reply({}, 503);
+        for (const c of companies.data) names.set(c.id, c.name || c.domain);
+      }
+      return reply({ rows: data.map(r => {
+        const tag = "label" in r ? r.label : r.link_label;
+        return {
+          id: r.id, at: r.created_at, company: names.get(r.company_id) || null,
+          company_id: r.company_id, kind: "event" in r ? r.event : "created",
+          slide: "max_slide" in r ? r.max_slide : null,
+          total: "total_slides" in r ? r.total_slides : null,
+          label: /^Jarvis-[0-9a-f]{24}$/.test(tag || "") ? tag : null,
+        };
+      }) });
+    }
+    if (!["mint", "activity"].includes(action) ||
         typeof label !== "string" || !/^Jarvis-[0-9a-f]{24}$/.test(label) ||
         typeof domain !== "string" || !/^[a-z0-9.-]{1,253}$/.test(domain) ||
         typeof id !== "string" || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) {
